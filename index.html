@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نواقص الصيدلية</title>
+<title>نواقص صيدليات الكريم</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#01632a">
+<meta name="apple-mobile-web-app-title" content="نواقص الكريم">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0c0d0d);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5d6461,#a3aaa7);
 --line:light-dark(#e4e7e5,#262a28);--card:light-dark(#ffffff,#141615);--soft:light-dark(#f4f6f5,#1a1d1c);
---mint:#b8f5d0;--mintInk:light-dark(#0b0b0b,#b8f5d0);--field:light-dark(#b8f5d0,#0f1f17);
+--brand:#01632a;--navy:#0248a8;--field:light-dark(#01632a,#0a2615);
 --red:light-dark(#c4281c,#ff7a6e);--blue:light-dark(#1f5fbf,#8ab4ff);--green:light-dark(#137a43,#7be3a6)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip}
@@ -18,15 +23,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:var(--field);color:var(--mintInk);padding:22px 0 20px}
+header{background:var(--field);color:#fff;padding:18px 0 20px}
 header .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.25;font-weight:800;color:light-dark(#0b0b0b,#f2f2f2)}
-.sub{margin:4px 0 0;color:light-dark(#22302a,#a3c9b3);font-size:15px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{flex:none;width:112px;background:#fff;border-radius:16px;padding:8px 10px;display:block}
+.logo img{display:block;width:100%;height:auto}
+h1{margin:0;font-size:clamp(26px,5.5vw,40px);line-height:1.25;font-weight:800;color:#fff}
+.kicker{margin:0;font-size:15px;color:#d5f0dd;font-weight:500}
+.sub{margin:10px 0 0;color:#d5f0dd;font-size:15px}
 .sub button{border:0;background:none;padding:0;text-decoration:underline;color:inherit;font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{background:light-dark(#ffffffb0,#00000055);border-radius:14px;padding:10px 14px;border:0;text-align:start;color:inherit}
+.stat{background:#ffffff1f;border-radius:14px;padding:10px 14px;border:0;text-align:start;color:#fff}
 .stat .num{display:block;font-size:clamp(30px,7vw,44px);font-weight:800;line-height:1.1}
-.stat span:last-child{font-size:14px;color:light-dark(#22302a,#a3c9b3)}
+.stat span:last-child{font-size:14px;color:#d5f0dd}
 @media(min-width:860px){header .wrap{grid-template-columns:1fr 1.1fr;align-items:end}}
 main .wrap{display:grid;gap:20px;padding-top:20px;padding-bottom:60px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:960px){main .wrap{grid-template-columns:360px minmax(0,1fr);align-items:start}#addBox{position:sticky;top:16px}}
@@ -38,15 +47,15 @@ textarea{min-height:64px;resize:vertical}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:10px;font-weight:500}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .seg button.urg[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.primary{width:100%;margin-top:14px;min-height:48px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px}
+.primary{width:100%;margin-top:14px;min-height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:600;font-size:16px}
 .primary:disabled{opacity:.5}
 .msg{font-size:14px;color:var(--mute);margin:8px 0 0;min-height:1.2em}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;flex:1 1 100%}
 .tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .tabs b{font-weight:600;margin-inline-start:6px;opacity:.7}
 #search{flex:1 1 200px}
 .toggle{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);min-height:44px;margin:0}
@@ -68,13 +77,13 @@ textarea{min-height:64px;resize:vertical}
 .note{font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .acts button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-size:15px;font-weight:500}
-.acts .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts .go{background:var(--brand);color:#fff;border-color:var(--brand)}
 .acts .edit{margin-inline-start:auto;background:transparent}
 .group{display:grid;gap:8px;margin-bottom:8px}
 .ghead{display:flex;align-items:center;gap:10px;padding:8px 2px 0}
 .ghead h3{margin:0;font-size:18px}
 .ghead small{color:var(--mute)}
-.ghead button{margin-inline-start:auto;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--mint);color:#0b0b0b;font-weight:600}
+.ghead button{margin-inline-start:auto;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:600}
 .empty{padding:40px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
 .banner{padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--mute);font-size:15px;margin-bottom:12px}
 .banner:empty{display:none}
@@ -83,7 +92,7 @@ dialog::backdrop{background:#0008}
 dialog form{padding:18px}
 .dacts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
 .dacts button,.dacts a{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:600;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
-.dacts .save{background:var(--ink);color:var(--bg);border-color:var(--ink);margin-inline-start:auto}
+.dacts .save{background:var(--brand);color:#fff;border-color:var(--brand);margin-inline-start:auto}
 .dacts .wa{background:#25d366;color:#08240f;border-color:#25d366}
 .dacts .del{color:var(--red)}
 .dacts .del.armed{background:var(--red);color:#fff;border-color:var(--red)}
@@ -96,7 +105,13 @@ dialog form{padding:18px}
 <header>
   <div class="wrap">
     <div>
-      <h1>نواقص الصيدلية</h1>
+      <div class="brand">
+        <span class="logo"><img src="logo.png" alt="El Kareem Pharmacies" width="480" height="291"></span>
+        <div>
+          <h1>صيدليات الكريم</h1>
+          <p class="kicker">نواقص الأدوية والطلبيات</p>
+        </div>
+      </div>
       <p class="sub">اكتب الصنف الناقص، والمشتريات تحدّد تم الطلب وتم الاستلام.<br><span id="whoLine"></span></p>
     </div>
     <div class="stats">

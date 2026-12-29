@@ -60,6 +60,14 @@ textarea{min-height:64px;resize:vertical}
 .scanrow input{flex:1}
 .scan{flex:none;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--blue);background:transparent;color:var(--blue);font-weight:600;display:inline-flex;gap:6px;align-items:center}
 .scan svg{width:20px;height:20px}
+.sugwrap{position:relative}
+.sug{position:absolute;inset-inline:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0003;z-index:5;max-height:340px;overflow-y:auto}
+.sug button{display:flex;width:100%;gap:8px;align-items:baseline;text-align:start;border:0;background:none;padding:10px 12px;font-size:15px;border-bottom:1px solid var(--line);min-height:44px}
+.sug button:last-child{border-bottom:0}
+.sug button[aria-selected=true],.sug button:hover{background:var(--soft)}
+.sug .sn{flex:1;overflow-wrap:anywhere}
+.sug small{flex:none;color:var(--mute);font-size:12px}
+.p-wait{background:var(--soft);color:var(--mute)}
 .code{font-size:14px;color:var(--mute);margin:6px 0 0;display:flex;gap:8px;align-items:center}
 .code button{border:0;background:none;color:var(--red);text-decoration:underline;padding:0;font-size:14px}
 .special{margin-top:10px;padding:10px 12px 12px;border-radius:12px;background:light-dark(#eef4ff,#111b2c);border:1px solid light-dark(#cddcf7,#22324d)}
@@ -195,10 +203,13 @@ details summary{cursor:pointer;font-weight:600;margin-top:12px;min-height:32px}
         </div>
         <div id="fBranchBox"><label for="fBranch">الفرع</label><select id="fBranch"></select></div>
         <label for="fProduct">الصنف</label>
-        <div class="scanrow">
-          <input id="fProduct" list="dlProducts" required placeholder="اكتب الاسم أو امسح الباركود">
-          <button type="button" class="scan" id="fScan" aria-label="مسح الباركود بالكاميرا">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>باركود</button>
+        <div class="sugwrap">
+          <div class="scanrow">
+            <input id="fProduct" required placeholder="اكتب أول حروف الاسم أو امسح الباركود" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="fSug" aria-expanded="false">
+            <button type="button" class="scan" id="fScan" aria-label="مسح الباركود بالكاميرا">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>باركود</button>
+          </div>
+          <div class="sug" id="fSug" role="listbox" aria-label="أصناف مقترحة" hidden></div>
         </div>
         <p class="code" id="fCodeMsg" hidden></p>
         <div class="row2">
@@ -247,7 +258,6 @@ details summary{cursor:pointer;font-weight:600;margin-top:12px;min-height:32px}
   </div>
 </main>
 
-<datalist id="dlProducts"></datalist>
 <datalist id="dlSuppliers"></datalist>
 
 <dialog id="loginDlg">
@@ -266,7 +276,8 @@ details summary{cursor:pointer;font-weight:600;margin-top:12px;min-height:32px}
       <div><label for="eCategory">القسم</label><select id="eCategory"><option value="medicine">أدوية</option><option value="cosmetics">تجميل</option></select></div>
       <div id="eBranchBox"><label for="eBranch">الفرع</label><select id="eBranch"></select></div>
     </div>
-    <label for="eProduct">الصنف</label><input id="eProduct" list="dlProducts" required>
+    <label for="eProduct">الصنف</label>
+    <div class="sugwrap"><input id="eProduct" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="eSug" aria-expanded="false"><div class="sug" id="eSug" role="listbox" aria-label="أصناف مقترحة" hidden></div></div>
     <label for="eBarcode">الباركود</label>
     <div class="scanrow"><input id="eBarcode" dir="ltr" inputmode="numeric"><button type="button" class="scan" id="eScan" aria-label="مسح الباركود بالكاميرا">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>مسح</button></div>
@@ -419,7 +430,7 @@ $('loginForm').addEventListener('submit', e => {
     try { localStorage.setItem('kareem-pin', pin); } catch (e) {}
     $('loginDlg').close(); $('loginBtn').disabled = false;
     toast('أهلاً ' + me.name);
-    seen = null; apply(list); ready();
+    seen = null; apply(list); ready(); loadCatalog();
   }, err => {
     $('loginBtn').disabled = false;
     if (err.message !== 'pin' && err.message !== 'locked') $('nMsg').textContent = 'تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.';
@@ -427,7 +438,7 @@ $('loginForm').addEventListener('submit', e => {
 });
 function logout() {
   pin = ''; me = null; items = []; seen = null;
-  try { localStorage.removeItem('kareem-pin'); } catch (e) {}
+  try { localStorage.removeItem('kareem-pin'); localStorage.removeItem('kareem-cache'); } catch (e) {}
   $('whoLine').textContent = 'اكتب الصنف الناقص، والمشتريات تحدّد تم الطلب وتم الاستلام.';
   render(); updateBadge(); showLogin('اكتب الرقم السري الخاص بك.');
 }
@@ -509,10 +520,12 @@ function card(it) {
   }
   if (it.photo) acts += `<button data-act="photo">الصورة</button>`;
   if (canEdit(it)) acts += `<button class="edit" data-act="edit">تعديل</button>`;
+  if (it.pending) acts = '';
   const trail = [`أُضيف ${esc(ago(it.createdAt))}${it.by ? ' بواسطة ' + esc(it.by) : ''}`];
   if (st !== 'Needed' && it.statusAt) trail.push(`${esc(LABEL[st])} ${esc(ago(it.statusAt))}${it.statusBy ? ' بواسطة ' + esc(it.statusBy) : ''}`);
   const n = freq[norm(it.product)] || 0;
   const pills = [
+    it.pending ? '<span class="pill p-wait">جارٍ الحفظ…</span>' : '',
     it.priority === 'Urgent' ? '<span class="pill s-Needed">عاجل</span>' : '',
     !catView ? `<span class="pill ${it.category === 'cosmetics' ? 'p-cos' : 'p-cat'}">${CAT[it.category] || CAT.medicine}</span>` : '',
     special ? '<span class="pill p-dep">عربون</span>' : '',
@@ -552,7 +565,6 @@ function render() {
 
   const opts = arr => [...new Set(arr.filter(Boolean).map(s => String(s).trim()))].sort().map(s => `<option value="${esc(s)}">`).join('');
   $('dlSuppliers').innerHTML = opts(items.map(i => i.supplier));
-  $('dlProducts').innerHTML = opts(items.map(i => i.product));
 
   if (!me) { $('list').innerHTML = '<div class="empty">سجّل الدخول لعرض القائمة.</div>'; return; }
   const shown = items.filter(matches).sort((a, b) =>
@@ -666,16 +678,29 @@ function doInstall() {
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(r => { swReg = r; }).catch(() => {});
 
 // ---------- actions ----------
-function apply(list) { items = list || []; checkNew(items); render(); updateBadge(); }
+// Changes show on screen at once; the save to Google happens in the background.
+// While a save is on its way, older lists from the server are not allowed to undo it.
+let writes = 0;
+const pendingAdds = [];
+function apply(list) {
+  items = pendingAdds.concat(list || []);
+  checkNew(items); render(); updateBadge(); saveCache();
+}
+const applyIfIdle = list => { if (!writes) apply(list); };
+function write(action, ...args) { writes++; return call(action, ...args).finally(() => { writes--; }); }
+function saveCache() {
+  try { localStorage.setItem('kareem-cache', JSON.stringify({me, branches, items: items.filter(i => !i.pending)})); } catch (e) {}
+}
 function fail(e) { toast(e && e.message === 'forbidden' ? 'ليس لديك صلاحية لهذا الإجراء' : 'لم يتم الحفظ. تأكد من الإنترنت وحاول مرة أخرى.'); refresh(); }
 
 function refresh() {
   if (!pin) return Promise.resolve();
   lastPoll = Date.now();
   return call('getItems').then(list => {
-    apply(list);
+    applyIfIdle(list);
     if (!loaded) ready();
     $('banner').textContent = '';
+    loadCatalog();
   }, e => {
     if (e.message !== 'pin' && e.message !== 'locked') $('banner').textContent = 'تعذّر تحميل القائمة. تأكد من اتصال الإنترنت.';
   });
@@ -688,7 +713,7 @@ function setStatus(id, status) {
   if (status === 'Ordered') it.orderedAt = now;
   if (status === 'Received') it.receivedAt = now;
   render(); toast(LABEL[status]);
-  call('updateItem', id, {status}).then(apply, fail);
+  write('updateItem', id, {status}).then(applyIfIdle, fail);
 }
 
 const photoCache = {};
@@ -753,6 +778,65 @@ $('list').addEventListener('click', e => {
   else setStatus(id, act);
 });
 
+// ---------- product list (Products tab), kept on the phone ----------
+// Used for suggestions while typing and for instant barcode scans.
+let catalog = {names: [], cats: '', codes: {}, ver: '', at: 0}, catKeys = [], catalogLoading = false;
+// Search ignores Arabic diacritics and the different forms of alef, taa marbuta and yaa.
+const arNorm = s => String(s || '').toLowerCase().replace(/[ً-ٰٟـ]/g, '')
+  .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
+function setCatalog(c) { catalog = c; catKeys = c.names.map(arNorm); }
+try { const c = JSON.parse(localStorage.getItem('kareem-products') || 'null'); if (c && c.names) setCatalog(c); } catch (e) {}
+function loadCatalog() {
+  if (catalogLoading || !pin || (catalog.ver && Date.now() - catalog.at < 6 * 36e5)) return;
+  catalogLoading = true;
+  api('products', catalog.ver || '').then(d => {
+    const c = d.data;
+    if (c.same) catalog.at = Date.now();
+    else { c.at = Date.now(); setCatalog(c); }
+    try { localStorage.setItem('kareem-products', JSON.stringify(catalog)); } catch (e) {}
+  }, () => {}).finally(() => { catalogLoading = false; });
+}
+function learnLocal(code, name, cat) {
+  const k = codeKey(code); if (!k || !name) return;
+  let i = catalog.names.indexOf(name);
+  if (i < 0) { i = catalog.names.length; catalog.names.push(name); catalog.cats += cat === 'cosmetics' ? 'c' : 'm'; catKeys.push(arNorm(name)); }
+  catalog.codes[k] = i;
+}
+function suggest(q) {
+  const nq = arNorm(q); if (nq.length < 2) return [];
+  const toks = nq.split(' ');
+  const seen = new Set(), out = [];
+  const consider = (name, cat, key) => {
+    if (!name || seen.has(name) || !toks.every(t => key.includes(t))) return;
+    seen.add(name);
+    out.push({name, cat, score: key.startsWith(nq) ? 0 : (' ' + key).includes(' ' + toks[0]) ? 1 : 2, len: name.length});
+  };
+  items.forEach(i => consider(i.product, i.category, arNorm(i.product)));
+  for (let i = 0; i < catKeys.length && out.length < 300; i++) consider(catalog.names[i], catalog.cats[i] === 'c' ? 'cosmetics' : 'medicine', catKeys[i]);
+  return out.sort((a, b) => a.score - b.score || a.len - b.len).slice(0, 8);
+}
+function attachSuggest(input, box, onPick) {
+  let list = [], sel = -1;
+  const close = () => { box.hidden = true; input.setAttribute('aria-expanded', 'false'); sel = -1; };
+  const draw = () => {
+    if (!list.length) return close();
+    box.innerHTML = list.map((s, i) => `<button type="button" role="option" data-i="${i}" aria-selected="${i === sel}"><span class="sn" dir="auto">${esc(s.name)}</span><small>${CAT[s.cat] || ''}</small></button>`).join('');
+    box.hidden = false; input.setAttribute('aria-expanded', 'true');
+  };
+  const pick = i => { const s = list[i]; if (!s) return; input.value = s.name; close(); onPick(s); };
+  input.addEventListener('input', () => { list = suggest(input.value); sel = -1; draw(); });
+  input.addEventListener('keydown', e => {
+    if (box.hidden) return;
+    if (e.key === 'ArrowDown') { sel = Math.min(list.length - 1, sel + 1); draw(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); draw(); e.preventDefault(); }
+    else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); pick(sel); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); }
+  });
+  box.addEventListener('mousedown', e => e.preventDefault());
+  box.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) pick(Number(b.dataset.i)); });
+  input.addEventListener('blur', () => setTimeout(close, 250));
+}
+
 // ---------- add form ----------
 $('fPriority').addEventListener('click', e => {
   const b = e.target.closest('[data-p]'); if (!b) return;
@@ -770,6 +854,8 @@ function setCat(c) {
   $('fCat').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === fcat));
 }
 setCat(fcat);
+attachSuggest($('fProduct'), $('fSug'), s => { setCat(s.cat); $('dupBox').hidden = true; $('fQty').focus(); });
+attachSuggest($('eProduct'), $('eSug'), s => { $('eCategory').value = s.cat; });
 $('fType').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setType(b.dataset.t); });
 $('fCat').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) setCat(b.dataset.c); });
 
@@ -850,15 +936,31 @@ function submitAdd(force) {
     }
   }
   $('dupBox').hidden = true;
-  $('addBtn').disabled = true; $('addMsg').textContent = fPhotoData ? 'جارٍ رفع الصورة والحفظ…' : 'جارٍ الحفظ…';
-  const it = {product, qty: $('fQty').value, supplier: $('fSupplier').value, priority, notes: $('fNotes').value, branch, type: ftype, category: fcat, barcode: fBarcode};
-  if (fPhotoData) it.photoData = fPhotoData;
-  if (ftype === 'special') Object.assign(it, {customer: $('fCustomer').value, phone: $('fPhone').value, deposit: $('fDeposit').value});
-  call('addItem', it).then(list => {
-    apply(list); resetForm();
-    $('addMsg').textContent = `تمت إضافة «${product}».`;
-    $('addBtn').disabled = false; $('fProduct').focus();
-  }, err => { $('addMsg').textContent = err.message === 'forbidden' ? 'ليس لديك صلاحية.' : 'لم يتم الحفظ. تأكد من الإنترنت وحاول مرة أخرى.'; $('addBtn').disabled = false; });
+  const it = {product, qty: $('fQty').value.trim(), supplier: $('fSupplier').value.trim(), priority, notes: $('fNotes').value.trim(), branch, type: ftype, category: fcat, barcode: fBarcode};
+  if (ftype === 'special') Object.assign(it, {customer: $('fCustomer').value.trim(), phone: $('fPhone').value.trim(), deposit: $('fDeposit').value.trim()});
+  const send = Object.assign({}, it);
+  if (fPhotoData) send.photoData = fPhotoData;
+  // Show it in the list straight away, then save in the background.
+  const now = Date.now();
+  const temp = Object.assign({}, it, {id: 'tmp' + now, status: 'Needed', createdAt: now, by: me.name, statusAt: now, statusBy: me.name,
+    branch: fixedBranch() || branch, customer: it.customer || '', phone: it.phone || '', deposit: it.deposit || '', photo: '', pending: true});
+  pendingAdds.unshift(temp); items.unshift(temp);
+  if (fBarcode) learnLocal(fBarcode, product, fcat);
+  if (tab !== 'Needed' && tab !== 'All' && !(tab === 'Urgent' && priority === 'Urgent') && !(tab === 'Deposit' && ftype === 'special')) tab = 'Needed';
+  render(); resetForm();
+  $('addMsg').textContent = `تمت إضافة «${product}».`;
+  $('fProduct').focus();
+  write('addItem', send).then(list => {
+    pendingAdds.splice(pendingAdds.indexOf(temp), 1);
+    if (!writes) apply(list);
+    if (send.photoData) toast('تم رفع الصورة');
+  }, err => {
+    pendingAdds.splice(pendingAdds.indexOf(temp), 1);
+    items = items.filter(x => x !== temp); render();
+    if (!$('fProduct').value) { $('fProduct').value = it.product; $('fQty').value = it.qty; $('fSupplier').value = it.supplier; $('fNotes').value = it.notes; }
+    $('addMsg').textContent = err.message === 'forbidden' ? 'ليس لديك صلاحية.' : `لم يتم حفظ «${product}». تأكد من الإنترنت واضغط «أضف للقائمة» مرة أخرى.`;
+    toast('لم يتم الحفظ');
+  });
 }
 $('addForm').addEventListener('submit', e => { e.preventDefault(); submitAdd(false); });
 $('dupAdd').addEventListener('click', () => submitAdd(true));
@@ -872,7 +974,7 @@ $('eDel').addEventListener('click', () => {
   if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'اضغط مرة أخرى للحذف'; return; }
   const id = editing;
   items = items.filter(i => i.id !== id); render(); $('dlg').close(); toast('تم الحذف');
-  call('deleteItem', id).then(apply, fail);
+  write('deleteItem', id).then(applyIfIdle, fail);
 });
 $('editForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -886,7 +988,7 @@ $('editForm').addEventListener('submit', e => {
   const send = Object.assign({}, patch);
   if (ePhotoData) send.photoData = ePhotoData;
   Object.assign(it, patch); render(); $('dlg').close(); toast(ePhotoData ? 'جارٍ رفع الصورة…' : 'تم الحفظ');
-  call('updateItem', editing, send).then(list => { apply(list); if (send.photoData) toast('تم الحفظ'); }, fail);
+  write('updateItem', editing, send).then(list => { applyIfIdle(list); if (send.photoData) toast('تم الحفظ'); }, fail);
 });
 
 // ---------- barcode scanner ----------
@@ -964,8 +1066,11 @@ async function gotCode(raw) {
   if (scanTarget === 'edit') { $('eBarcode').value = code; return; }
   setBarcode(code);
   $('addMsg').textContent = 'جارٍ البحث عن الصنف…';
+  const ci = catalog.codes[codeKey(code)];
+  let found = ci !== undefined ? {product: catalog.names[ci], category: catalog.cats[ci] === 'c' ? 'cosmetics' : 'medicine'} : null;
   const local = items.find(i => i.barcode && codeKey(i.barcode) === codeKey(code));
-  let found = local ? {product: local.product, category: local.category, supplier: local.supplier} : null;
+  if (local && !found) found = {product: local.product, category: local.category, supplier: local.supplier};
+  else if (local && local.supplier) found.supplier = local.supplier;
   if (!found) { try { found = (await api('lookup', code)).data; } catch (e) {} }
   if (!found) found = await openFacts(code);
   if (found && found.product) {
@@ -1063,7 +1168,14 @@ setInterval(() => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && pin && !document.querySelector('dialog[open]')) refresh(); });
 
 render();
-if (pin) refresh(); else showLogin();
+if (pin) {
+  // Show the last list this phone saw straight away, then bring it up to date.
+  try {
+    const c = JSON.parse(localStorage.getItem('kareem-cache') || 'null');
+    if (c && c.me) { me = c.me; branches = c.branches || []; setupRole(); apply(c.items || []); ready(); $('banner').textContent = 'جارٍ التحديث…'; }
+  } catch (e) {}
+  refresh();
+} else showLogin();
 }
 </script>
 </body>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pharmacy shortages</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>نواقص الصيدلية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0c0d0d);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5d6461,#a3aaa7);
@@ -12,28 +12,28 @@
 --mint:#b8f5d0;--mintInk:light-dark(#0b0b0b,#b8f5d0);--field:light-dark(#b8f5d0,#0f1f17);
 --red:light-dark(#c4281c,#ff7a6e);--blue:light-dark(#1f5fbf,#8ab4ff);--green:light-dark(#137a43,#7be3a6)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header{background:var(--field);color:var(--mintInk);padding:22px 0 20px}
 header .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:700;color:light-dark(#0b0b0b,#f2f2f2)}
+h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.25;font-weight:800;color:light-dark(#0b0b0b,#f2f2f2)}
 .sub{margin:4px 0 0;color:light-dark(#22302a,#a3c9b3);font-size:15px}
 .sub button{border:0;background:none;padding:0;text-decoration:underline;color:inherit;font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .stat{background:light-dark(#ffffffb0,#00000055);border-radius:14px;padding:10px 14px;border:0;text-align:start;color:inherit}
-.stat .num{display:block;font-size:clamp(30px,7vw,44px);font-weight:700;line-height:1}
+.stat .num{display:block;font-size:clamp(30px,7vw,44px);font-weight:800;line-height:1.1}
 .stat span:last-child{font-size:14px;color:light-dark(#22302a,#a3c9b3)}
 @media(min-width:860px){header .wrap{grid-template-columns:1fr 1.1fr;align-items:end}}
 main .wrap{display:grid;gap:20px;padding-top:20px;padding-bottom:60px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:960px){main .wrap{grid-template-columns:360px minmax(0,1fr);align-items:start}#addBox{position:sticky;top:16px}}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-h2{margin:0 0 12px;font-size:20px}
+h2{margin:0 0 12px;font-size:21px}
 label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px;color:var(--mute)}
-input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);min-height:44px}
+input,select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);min-height:44px}
 textarea{min-height:64px;resize:vertical}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
 .seg{display:flex;gap:6px}
@@ -47,16 +47,16 @@ textarea{min-height:64px;resize:vertical}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;flex:1 1 100%}
 .tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tabs b{font-weight:600;margin-inline-start:4px;opacity:.7}
+.tabs b{font-weight:600;margin-inline-start:6px;opacity:.7}
 #search{flex:1 1 200px}
 .toggle{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);min-height:44px;margin:0}
 .toggle input{width:20px;min-height:20px;height:20px;accent-color:var(--ink)}
 .list{display:grid;gap:10px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
-.item.urgent{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.item.urgent{border-color:var(--red);box-shadow:inset -4px 0 0 var(--red)}
 .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .prod{font-weight:600;font-size:17px;overflow-wrap:anywhere}
-.qty{font-family:"Space Grotesk",sans-serif;font-weight:700;background:var(--soft);border-radius:8px;padding:0 8px}
+.qty{font-weight:600;background:var(--soft);border-radius:8px;padding:0 8px}
 .pill{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px}
 .pill.st{margin-inline-start:auto}
 .s-Needed{background:light-dark(#fde3e0,#3a1714);color:var(--red)}
@@ -72,7 +72,7 @@ textarea{min-height:64px;resize:vertical}
 .acts .edit{margin-inline-start:auto;background:transparent}
 .group{display:grid;gap:8px;margin-bottom:8px}
 .ghead{display:flex;align-items:center;gap:10px;padding:8px 2px 0}
-.ghead h3{margin:0;font-size:17px;font-family:"Space Grotesk",sans-serif}
+.ghead h3{margin:0;font-size:18px}
 .ghead small{color:var(--mute)}
 .ghead button{margin-inline-start:auto;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--mint);color:#0b0b0b;font-weight:600}
 .empty{padding:40px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
@@ -96,13 +96,13 @@ dialog form{padding:18px}
 <header>
   <div class="wrap">
     <div>
-      <h1>Pharmacy shortages</h1>
-      <p class="sub">Write what's missing. Procurement marks it ordered and received.<br><span id="whoLine"></span></p>
+      <h1>نواقص الصيدلية</h1>
+      <p class="sub">اكتب الصنف الناقص، والمشتريات تحدّد تم الطلب وتم الاستلام.<br><span id="whoLine"></span></p>
     </div>
     <div class="stats">
-      <button class="stat" data-go="Needed"><span class="num" id="cNeeded">–</span><span>To order</span></button>
-      <button class="stat" data-go="Urgent"><span class="num" id="cUrgent">–</span><span>Urgent</span></button>
-      <button class="stat" data-go="Ordered"><span class="num" id="cOrdered">–</span><span>Awaiting delivery</span></button>
+      <button class="stat" data-go="Needed"><span class="num" id="cNeeded">–</span><span>مطلوب طلبه</span></button>
+      <button class="stat" data-go="Urgent"><span class="num" id="cUrgent">–</span><span>عاجل</span></button>
+      <button class="stat" data-go="Ordered"><span class="num" id="cOrdered">–</span><span>في انتظار التوريد</span></button>
     </div>
   </div>
 </header>
@@ -110,23 +110,23 @@ dialog form{padding:18px}
 <main>
   <div class="wrap">
     <section id="addBox" class="box">
-      <h2>Add a missing product</h2>
+      <h2>إضافة صنف ناقص</h2>
       <form id="addForm" autocomplete="off">
-        <label for="fProduct">Product</label>
-        <input id="fProduct" list="dlProducts" required placeholder="e.g. Augmentin 1g tabs">
+        <label for="fProduct">الصنف</label>
+        <input id="fProduct" list="dlProducts" required placeholder="مثال: أوجمنتين 1 جم أقراص">
         <div class="row2">
-          <div><label for="fQty">Quantity</label><input id="fQty" placeholder="e.g. 3 boxes"></div>
-          <div><label for="fSupplier">Supplier</label><input id="fSupplier" list="dlSuppliers" placeholder="If known"></div>
+          <div><label for="fQty">الكمية</label><input id="fQty" placeholder="مثال: 3 علب"></div>
+          <div><label for="fSupplier">المورد</label><input id="fSupplier" list="dlSuppliers" placeholder="لو معروف"></div>
         </div>
-        <label>Priority</label>
+        <label>الأولوية</label>
         <div class="seg" id="fPriority">
-          <button type="button" data-p="Normal" aria-pressed="true">Normal</button>
-          <button type="button" class="urg" data-p="Urgent" aria-pressed="false">Urgent</button>
+          <button type="button" data-p="Normal" aria-pressed="true">عادي</button>
+          <button type="button" class="urg" data-p="Urgent" aria-pressed="false">عاجل</button>
         </div>
-        <label for="fNotes">Notes</label>
-        <textarea id="fNotes" placeholder="Patient waiting, alternative brand OK, etc."></textarea>
-        <button class="primary" id="addBtn" type="submit" disabled>Add to list</button>
-        <p class="msg" id="addMsg">Loading…</p>
+        <label for="fNotes">ملاحظات</label>
+        <textarea id="fNotes" placeholder="مريض منتظر، يصلح بديل، إلخ."></textarea>
+        <button class="primary" id="addBtn" type="submit" disabled>أضف للقائمة</button>
+        <p class="msg" id="addMsg">جارٍ التحميل…</p>
       </form>
     </section>
 
@@ -134,10 +134,10 @@ dialog form{padding:18px}
       <div class="banner" id="banner"></div>
       <div class="tools">
         <div class="tabs" role="tablist" id="tabs"></div>
-        <input id="search" type="search" placeholder="Search product, supplier, notes">
-        <label class="toggle"><input type="checkbox" id="bySup"> Group by supplier</label>
+        <input id="search" type="search" placeholder="ابحث بالصنف أو المورد أو الملاحظات">
+        <label class="toggle"><input type="checkbox" id="bySup"> تجميع حسب المورد</label>
       </div>
-      <div class="list" id="list"><div class="empty">Loading the list…</div></div>
+      <div class="list" id="list"><div class="empty">جارٍ تحميل القائمة…</div></div>
     </section>
   </div>
 </main>
@@ -147,44 +147,44 @@ dialog form{padding:18px}
 
 <dialog id="nameDlg">
   <form id="nameForm" method="dialog">
-    <h2>Welcome</h2>
-    <p class="msg" id="nMsg">Asked once on this phone. Your name shows next to the items you add or update.</p>
-    <label for="nName">Your name</label><input id="nName" required placeholder="e.g. Dr. Sara">
-    <label for="nCode">Team code</label><input id="nCode" required placeholder="Ask your manager">
-    <div class="dacts"><button type="submit" class="save">Continue</button></div>
+    <h2>أهلاً بك</h2>
+    <p class="msg" id="nMsg">يُطلب مرة واحدة فقط على هذا الهاتف. اسمك يظهر بجانب الأصناف التي تضيفها أو تحدّثها.</p>
+    <label for="nName">اسمك</label><input id="nName" required placeholder="مثال: د. سارة">
+    <label for="nCode">كود الفريق</label><input id="nCode" required placeholder="اطلبه من المدير">
+    <div class="dacts"><button type="submit" class="save">متابعة</button></div>
   </form>
 </dialog>
 
 <dialog id="dlg">
   <form id="editForm" method="dialog">
-    <h2>Edit item</h2>
-    <label for="eProduct">Product</label><input id="eProduct" list="dlProducts" required>
+    <h2>تعديل الصنف</h2>
+    <label for="eProduct">الصنف</label><input id="eProduct" list="dlProducts" required>
     <div class="row2">
-      <div><label for="eQty">Quantity</label><input id="eQty"></div>
-      <div><label for="eSupplier">Supplier</label><input id="eSupplier" list="dlSuppliers"></div>
+      <div><label for="eQty">الكمية</label><input id="eQty"></div>
+      <div><label for="eSupplier">المورد</label><input id="eSupplier" list="dlSuppliers"></div>
     </div>
     <div class="row2">
-      <div><label for="ePriority">Priority</label><select id="ePriority"><option>Normal</option><option>Urgent</option></select></div>
-      <div><label for="eStatus">Status</label><select id="eStatus"><option value="Needed">Needed</option><option value="Ordered">Ordered</option><option value="Received">Received</option><option value="Unavailable">Not available</option></select></div>
+      <div><label for="ePriority">الأولوية</label><select id="ePriority"><option value="Normal">عادي</option><option value="Urgent">عاجل</option></select></div>
+      <div><label for="eStatus">الحالة</label><select id="eStatus"><option value="Needed">مطلوب</option><option value="Ordered">تم الطلب</option><option value="Received">تم الاستلام</option><option value="Unavailable">غير متوفر</option></select></div>
     </div>
-    <label for="eNotes">Notes</label><textarea id="eNotes"></textarea>
+    <label for="eNotes">ملاحظات</label><textarea id="eNotes"></textarea>
     <p class="msg" id="eInfo"></p>
     <div class="dacts">
-      <button type="button" class="del" id="eDel">Delete</button>
-      <button type="button" id="eCancel">Cancel</button>
-      <button type="submit" class="save">Save</button>
+      <button type="button" class="del" id="eDel">حذف</button>
+      <button type="button" id="eCancel">إلغاء</button>
+      <button type="submit" class="save">حفظ</button>
     </div>
   </form>
 </dialog>
 
 <dialog id="copyDlg">
   <form method="dialog">
-    <h2 id="copyTitle">Order list</h2>
+    <h2 id="copyTitle">قائمة الطلب</h2>
     <textarea id="copyText" rows="8" readonly></textarea>
     <div class="dacts">
-      <button type="button" id="copyBtn">Copy</button>
-      <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-      <button type="submit" class="save">Close</button>
+      <button type="button" id="copyBtn">نسخ</button>
+      <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">إرسال على واتساب</a>
+      <button type="submit" class="save">إغلاق</button>
     </div>
   </form>
 </dialog>
@@ -194,9 +194,11 @@ dialog form{padding:18px}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LABEL = {Needed:'Needed', Ordered:'Ordered', Received:'Received', Unavailable:'Not available'};
-const TABS = [['Needed','To order'],['Urgent','Urgent'],['Ordered','Ordered'],['Received','Received'],['Unavailable','Not available'],['All','All']];
-// ↓↓↓ Paste your Google Apps Script "Web app" link here (it ends in /exec) ↓↓↓
+// The saved values stay in English (Needed, Ordered…); these are only the Arabic words shown.
+const LABEL = {Needed:'مطلوب', Ordered:'تم الطلب', Received:'تم الاستلام', Unavailable:'غير متوفر'};
+const TABS = [['Needed','مطلوب'],['Urgent','عاجل'],['Ordered','تم الطلب'],['Received','تم الاستلام'],['Unavailable','غير متوفر'],['All','الكل']];
+const NO_SUP = 'لا يوجد مورد بعد';
+// Google Apps Script "Web app" link (ends in /exec)
 const API_URL = 'https://script.google.com/macros/s/AKfycbwj6mc5orpvlDhuRBCE8ugXONNnnvaUGVFpaoWwEID_Pjjt6Fa6flmhvd3zAxwGFoLKeg/exec';
 
 let me = '', code = '';
@@ -205,7 +207,7 @@ async function call(action, ...args) {
   const r = await fetch(API_URL, {method: 'POST', body: JSON.stringify({code, action, args})});
   const data = await r.json();
   if (!data.ok) {
-    if (data.error === 'code') { $('nMsg').textContent = 'That team code is not right. Ask your manager for the code.'; askName(); }
+    if (data.error === 'code') { $('nMsg').textContent = 'كود الفريق غير صحيح. اطلب الكود من المدير.'; askName(); }
     throw new Error(data.error);
   }
   return data.items;
@@ -220,7 +222,7 @@ const saveView = () => { try { localStorage.setItem('shortages-view', JSON.strin
 const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
 
 function showWho() {
-  $('whoLine').innerHTML = me ? `Signed as <b>${esc(me)}</b> · <button type="button" id="chName">change</button>` : '';
+  $('whoLine').innerHTML = me ? `مسجّل باسم <b>${esc(me)}</b> · <button type="button" id="chName">تغيير</button>` : '';
   const b = $('chName'); if (b) b.addEventListener('click', askName);
 }
 function askName() { if ($('nameDlg').open) return; $('nName').value = me; $('nCode').value = code; $('nameDlg').showModal(); }
@@ -235,11 +237,11 @@ $('nameForm').addEventListener('submit', () => {
 function ago(ms) {
   if (!ms) return '';
   const m = Math.round((Date.now() - ms) / 60000);
-  if (m < 1) return 'just now';
-  if (m < 60) return m + ' min ago';
+  if (m < 1) return 'الآن';
+  if (m < 60) return 'منذ ' + m + ' دقيقة';
   const h = Math.round(m / 60);
-  if (h < 24) return h + ' h ago';
-  return new Date(ms).toLocaleDateString(undefined, {day:'numeric', month:'short'});
+  if (h < 24) return 'منذ ' + h + ' ساعة';
+  return new Date(ms).toLocaleDateString('ar-EG-u-nu-latn', {day:'numeric', month:'short'});
 }
 
 function matches(it) {
@@ -252,20 +254,20 @@ function matches(it) {
 function card(it) {
   const st = it.status || 'Needed';
   const acts = {
-    Needed: `<button class="go" data-act="Ordered">Mark ordered</button><button data-act="Unavailable">Not available</button>`,
-    Ordered: `<button class="go" data-act="Received">Mark received</button><button data-act="Needed">Back to needed</button>`,
-    Received: `<button data-act="Needed">Needed again</button>`,
-    Unavailable: `<button data-act="Needed">Try again</button>`
+    Needed: `<button class="go" data-act="Ordered">تم الطلب</button><button data-act="Unavailable">غير متوفر</button>`,
+    Ordered: `<button class="go" data-act="Received">تم الاستلام</button><button data-act="Needed">رجوع لمطلوب</button>`,
+    Received: `<button data-act="Needed">مطلوب مرة أخرى</button>`,
+    Unavailable: `<button data-act="Needed">حاول مرة أخرى</button>`
   }[st] || '';
-  const trail = [`Added ${esc(ago(it.createdAt))}${it.by ? ' by ' + esc(it.by) : ''}`];
-  if (st !== 'Needed' && it.statusAt) trail.push(`${esc(LABEL[st])} ${esc(ago(it.statusAt))}${it.statusBy ? ' by ' + esc(it.statusBy) : ''}`);
+  const trail = [`أُضيف ${esc(ago(it.createdAt))}${it.by ? ' بواسطة ' + esc(it.by) : ''}`];
+  if (st !== 'Needed' && it.statusAt) trail.push(`${esc(LABEL[st])} ${esc(ago(it.statusAt))}${it.statusBy ? ' بواسطة ' + esc(it.statusBy) : ''}`);
   return `<article class="item ${it.priority === 'Urgent' && st === 'Needed' ? 'urgent' : ''}" data-id="${esc(it.id)}">
-    <div class="top"><span class="prod">${esc(it.product)}</span>${it.qty ? `<span class="qty">${esc(it.qty)}</span>` : ''}
-      ${it.priority === 'Urgent' ? '<span class="pill s-Needed">Urgent</span>' : ''}
+    <div class="top"><span class="prod" dir="auto">${esc(it.product)}</span>${it.qty ? `<span class="qty" dir="auto">${esc(it.qty)}</span>` : ''}
+      ${it.priority === 'Urgent' ? '<span class="pill s-Needed">عاجل</span>' : ''}
       <span class="pill st s-${esc(st)}">${esc(LABEL[st] || st)}</span></div>
-    <div class="meta">${it.supplier ? `<span class="sup">${esc(it.supplier)}</span>` : '<span>No supplier yet</span>'}${trail.map(t => `<span>${t}</span>`).join('')}</div>
-    ${it.notes ? `<div class="note">${esc(it.notes)}</div>` : ''}
-    <div class="acts">${acts}<button class="edit" data-act="edit">Edit</button></div>
+    <div class="meta">${it.supplier ? `<span class="sup" dir="auto">${esc(it.supplier)}</span>` : `<span>${NO_SUP}</span>`}${trail.map(t => `<span>${t}</span>`).join('')}</div>
+    ${it.notes ? `<div class="note" dir="auto">${esc(it.notes)}</div>` : ''}
+    <div class="acts">${acts}<button class="edit" data-act="edit">تعديل</button></div>
   </article>`;
 }
 
@@ -283,21 +285,21 @@ function render() {
   const shown = items.filter(matches).sort((a, b) =>
     (b.priority === 'Urgent') - (a.priority === 'Urgent') || (b.statusAt || b.createdAt || 0) - (a.statusAt || a.createdAt || 0));
   if (!shown.length) {
-    $('list').innerHTML = `<div class="empty">${query ? 'Nothing matches your search.' : tab === 'Needed' ? 'Nothing to order right now.' : 'Nothing here.'}</div>`;
+    $('list').innerHTML = `<div class="empty">${query ? 'لا يوجد ما يطابق البحث.' : tab === 'Needed' ? 'لا يوجد أصناف مطلوب طلبها حاليًا.' : 'لا يوجد شيء هنا.'}</div>`;
     return;
   }
   if (!bySup) { $('list').innerHTML = shown.map(card).join(''); return; }
   const groups = {};
-  shown.forEach(i => { const k = String(i.supplier || '').trim() || 'No supplier yet'; (groups[k] = groups[k] || []).push(i); });
-  $('list').innerHTML = Object.keys(groups).sort((a, b) => (a === 'No supplier yet') - (b === 'No supplier yet') || a.localeCompare(b)).map(k =>
-    `<div class="group"><div class="ghead"><h3>${esc(k)}</h3><small>${groups[k].length} item${groups[k].length > 1 ? 's' : ''}</small>
-      <button data-copy="${esc(k)}">Copy list</button></div>${groups[k].map(card).join('')}</div>`).join('');
+  shown.forEach(i => { const k = String(i.supplier || '').trim() || NO_SUP; (groups[k] = groups[k] || []).push(i); });
+  $('list').innerHTML = Object.keys(groups).sort((a, b) => (a === NO_SUP) - (b === NO_SUP) || a.localeCompare(b, 'ar')).map(k =>
+    `<div class="group"><div class="ghead"><h3 dir="auto">${esc(k)}</h3><small>${groups[k].length} صنف</small>
+      <button data-copy="${esc(k)}">نسخ القائمة</button></div>${groups[k].map(card).join('')}</div>`).join('');
 }
 
 function openCopy(sup) {
-  const rows = items.filter(matches).filter(i => (String(i.supplier || '').trim() || 'No supplier yet') === sup);
-  const title = sup === 'No supplier yet' ? 'Order list' : 'Order for ' + sup;
-  const text = title + ':\n' + rows.map(i => `- ${i.product}${i.qty ? ' × ' + i.qty : ''}${i.priority === 'Urgent' ? ' (urgent)' : ''}`).join('\n');
+  const rows = items.filter(matches).filter(i => (String(i.supplier || '').trim() || NO_SUP) === sup);
+  const title = sup === NO_SUP ? 'قائمة الطلب' : 'طلبية ' + sup;
+  const text = title + ':\n' + rows.map(i => `- ${i.product}${i.qty ? ' × ' + i.qty : ''}${i.priority === 'Urgent' ? ' (عاجل)' : ''}`).join('\n');
   $('copyTitle').textContent = title;
   $('copyText').value = text;
   $('waLink').href = 'https://wa.me/?text=' + encodeURIComponent(text);
@@ -305,13 +307,13 @@ function openCopy(sup) {
 }
 $('copyBtn').addEventListener('click', () => {
   const t = $('copyText');
-  const done = () => toast('Copied');
-  if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, () => { t.select(); document.execCommand('copy') ? done() : toast('Select the text and copy it'); });
-  else { t.select(); document.execCommand('copy') ? done() : toast('Select the text and copy it'); }
+  const done = () => toast('تم النسخ');
+  const manual = () => { t.select(); document.execCommand('copy') ? done() : toast('حدّد النص وانسخه'); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, manual); else manual();
 });
 
 function apply(list) { items = list || []; render(); }
-function fail(e) { toast('Not saved. Check your internet and try again.'); refresh(); }
+function fail(e) { toast('لم يتم الحفظ. تأكد من الإنترنت وحاول مرة أخرى.'); refresh(); }
 
 function refresh() {
   return call('getItems').then(list => {
@@ -319,8 +321,8 @@ function refresh() {
     if (!loaded) { loaded = true; $('addBtn').disabled = false; $('addMsg').textContent = ''; }
     $('banner').textContent = '';
   }, e => {
-    $('banner').textContent = e.message === 'setup' ? 'Setup not finished: paste the Google Web app link into API_URL in index.html.'
-      : e.message === 'code' ? 'Wrong team code.' : 'Could not load the list. Check your internet connection.';
+    $('banner').textContent = e.message === 'setup' ? 'الإعداد غير مكتمل: رابط Google غير موجود في الملف.'
+      : e.message === 'code' ? 'كود الفريق غير صحيح.' : 'تعذّر تحميل القائمة. تأكد من اتصال الإنترنت.';
   });
 }
 
@@ -336,8 +338,8 @@ function openEdit(id) {
   editing = id;
   $('eProduct').value = it.product || ''; $('eQty').value = it.qty || ''; $('eSupplier').value = it.supplier || '';
   $('ePriority').value = it.priority || 'Normal'; $('eStatus').value = it.status || 'Needed'; $('eNotes').value = it.notes || '';
-  $('eInfo').textContent = `Added ${ago(it.createdAt)}${it.by ? ' by ' + it.by : ''}`;
-  $('eDel').classList.remove('armed'); $('eDel').textContent = 'Delete';
+  $('eInfo').textContent = `أُضيف ${ago(it.createdAt)}${it.by ? ' بواسطة ' + it.by : ''}`;
+  $('eDel').classList.remove('armed'); $('eDel').textContent = 'حذف';
   $('dlg').showModal();
 }
 
@@ -361,22 +363,22 @@ $('addForm').addEventListener('submit', e => {
   e.preventDefault();
   const product = $('fProduct').value.trim(); if (!product) return;
   if (!me || !code) { askName(); return; }
-  $('addBtn').disabled = true; $('addMsg').textContent = 'Saving…';
+  $('addBtn').disabled = true; $('addMsg').textContent = 'جارٍ الحفظ…';
   call('addItem', {product, qty: $('fQty').value, supplier: $('fSupplier').value, priority, notes: $('fNotes').value, by: me}).then(list => {
     apply(list);
     ['fProduct','fQty','fSupplier','fNotes'].forEach(i => $(i).value = '');
     priority = 'Normal'; $('fPriority').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === 'Normal'));
-    $('addMsg').textContent = `Added “${product}”.`;
+    $('addMsg').textContent = `تمت إضافة «${product}».`;
     $('addBtn').disabled = false; $('fProduct').focus();
-  }, () => { $('addMsg').textContent = 'Not saved. Check your internet and try again.'; $('addBtn').disabled = false; });
+  }, () => { $('addMsg').textContent = 'لم يتم الحفظ. تأكد من الإنترنت وحاول مرة أخرى.'; $('addBtn').disabled = false; });
 });
 
 $('eCancel').addEventListener('click', () => $('dlg').close());
 $('eDel').addEventListener('click', () => {
   const b = $('eDel');
-  if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Tap again to delete'; return; }
+  if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'اضغط مرة أخرى للحذف'; return; }
   const id = editing;
-  items = items.filter(i => i.id !== id); render(); $('dlg').close(); toast('Deleted');
+  items = items.filter(i => i.id !== id); render(); $('dlg').close(); toast('تم الحذف');
   call('deleteItem', id).then(apply, fail);
 });
 $('editForm').addEventListener('submit', e => {
@@ -385,7 +387,7 @@ $('editForm').addEventListener('submit', e => {
   const patch = {product: $('eProduct').value.trim() || it.product, qty: $('eQty').value.trim(), supplier: $('eSupplier').value.trim(),
     priority: $('ePriority').value, notes: $('eNotes').value.trim(), status: $('eStatus').value};
   if (patch.status !== it.status) { it.statusAt = Date.now(); it.statusBy = me; }
-  Object.assign(it, patch); render(); $('dlg').close(); toast('Saved');
+  Object.assign(it, patch); render(); $('dlg').close(); toast('تم الحفظ');
   call('updateItem', editing, patch, me).then(apply, fail);
 });
 

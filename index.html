@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacy shortages</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c0d0d);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5d6461,#a3aaa7);
+--line:light-dark(#e4e7e5,#262a28);--card:light-dark(#ffffff,#141615);--soft:light-dark(#f4f6f5,#1a1d1c);
+--mint:#b8f5d0;--mintInk:light-dark(#0b0b0b,#b8f5d0);--field:light-dark(#b8f5d0,#0f1f17);
+--red:light-dark(#c4281c,#ff7a6e);--blue:light-dark(#1f5fbf,#8ab4ff);--green:light-dark(#137a43,#7be3a6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--field);color:var(--mintInk);padding:22px 0 20px}
+header .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:700;color:light-dark(#0b0b0b,#f2f2f2)}
+.sub{margin:4px 0 0;color:light-dark(#22302a,#a3c9b3);font-size:15px}
+.sub button{border:0;background:none;padding:0;text-decoration:underline;color:inherit;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:light-dark(#ffffffb0,#00000055);border-radius:14px;padding:10px 14px;border:0;text-align:start;color:inherit}
+.stat .num{display:block;font-size:clamp(30px,7vw,44px);font-weight:700;line-height:1}
+.stat span:last-child{font-size:14px;color:light-dark(#22302a,#a3c9b3)}
+@media(min-width:860px){header .wrap{grid-template-columns:1fr 1.1fr;align-items:end}}
+main .wrap{display:grid;gap:20px;padding-top:20px;padding-bottom:60px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){main .wrap{grid-template-columns:360px minmax(0,1fr);align-items:start}#addBox{position:sticky;top:16px}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{margin:0 0 12px;font-size:20px}
+label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px;color:var(--mute)}
+input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);min-height:44px}
+textarea{min-height:64px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:10px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button.urg[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.primary{width:100%;margin-top:14px;min-height:48px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px}
+.primary:disabled{opacity:.5}
+.msg{font-size:14px;color:var(--mute);margin:8px 0 0;min-height:1.2em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;flex:1 1 100%}
+.tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs b{font-weight:600;margin-inline-start:4px;opacity:.7}
+#search{flex:1 1 200px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);min-height:44px;margin:0}
+.toggle input{width:20px;min-height:20px;height:20px;accent-color:var(--ink)}
+.list{display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.item.urgent{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.prod{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.qty{font-family:"Space Grotesk",sans-serif;font-weight:700;background:var(--soft);border-radius:8px;padding:0 8px}
+.pill{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px}
+.pill.st{margin-inline-start:auto}
+.s-Needed{background:light-dark(#fde3e0,#3a1714);color:var(--red)}
+.s-Ordered{background:light-dark(#e1ecfd,#14233d);color:var(--blue)}
+.s-Received{background:light-dark(#dcf5e6,#11291b);color:var(--green)}
+.s-Unavailable{background:var(--soft);color:var(--mute)}
+.meta{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.meta .sup{color:var(--ink);font-weight:500}
+.note{font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.acts button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-size:15px;font-weight:500}
+.acts .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts .edit{margin-inline-start:auto;background:transparent}
+.group{display:grid;gap:8px;margin-bottom:8px}
+.ghead{display:flex;align-items:center;gap:10px;padding:8px 2px 0}
+.ghead h3{margin:0;font-size:17px;font-family:"Space Grotesk",sans-serif}
+.ghead small{color:var(--mute)}
+.ghead button{margin-inline-start:auto;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--mint);color:#0b0b0b;font-weight:600}
+.empty{padding:40px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.banner{padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--mute);font-size:15px;margin-bottom:12px}
+.banner:empty{display:none}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog form{padding:18px}
+.dacts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.dacts button,.dacts a{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:600;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.dacts .save{background:var(--ink);color:var(--bg);border-color:var(--ink);margin-inline-start:auto}
+.dacts .wa{background:#25d366;color:#08240f;border-color:#25d366}
+.dacts .del{color:var(--red)}
+.dacts .del.armed{background:var(--red);color:#fff;border-color:var(--red)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Pharmacy shortages</h1>
+      <p class="sub">Write what's missing. Procurement marks it ordered and received.<br><span id="whoLine"></span></p>
+    </div>
+    <div class="stats">
+      <button class="stat" data-go="Needed"><span class="num" id="cNeeded">–</span><span>To order</span></button>
+      <button class="stat" data-go="Urgent"><span class="num" id="cUrgent">–</span><span>Urgent</span></button>
+      <button class="stat" data-go="Ordered"><span class="num" id="cOrdered">–</span><span>Awaiting delivery</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section id="addBox" class="box">
+      <h2>Add a missing product</h2>
+      <form id="addForm" autocomplete="off">
+        <label for="fProduct">Product</label>
+        <input id="fProduct" list="dlProducts" required placeholder="e.g. Augmentin 1g tabs">
+        <div class="row2">
+          <div><label for="fQty">Quantity</label><input id="fQty" placeholder="e.g. 3 boxes"></div>
+          <div><label for="fSupplier">Supplier</label><input id="fSupplier" list="dlSuppliers" placeholder="If known"></div>
+        </div>
+        <label>Priority</label>
+        <div class="seg" id="fPriority">
+          <button type="button" data-p="Normal" aria-pressed="true">Normal</button>
+          <button type="button" class="urg" data-p="Urgent" aria-pressed="false">Urgent</button>
+        </div>
+        <label for="fNotes">Notes</label>
+        <textarea id="fNotes" placeholder="Patient waiting, alternative brand OK, etc."></textarea>
+        <button class="primary" id="addBtn" type="submit" disabled>Add to list</button>
+        <p class="msg" id="addMsg">Loading…</p>
+      </form>
+    </section>
+
+    <section>
+      <div class="banner" id="banner"></div>
+      <div class="tools">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <input id="search" type="search" placeholder="Search product, supplier, notes">
+        <label class="toggle"><input type="checkbox" id="bySup"> Group by supplier</label>
+      </div>
+      <div class="list" id="list"><div class="empty">Loading the list…</div></div>
+    </section>
+  </div>
+</main>
+
+<datalist id="dlProducts"></datalist>
+<datalist id="dlSuppliers"></datalist>
+
+<dialog id="nameDlg">
+  <form id="nameForm" method="dialog">
+    <h2>Welcome</h2>
+    <p class="msg" id="nMsg">Asked once on this phone. Your name shows next to the items you add or update.</p>
+    <label for="nName">Your name</label><input id="nName" required placeholder="e.g. Dr. Sara">
+    <label for="nCode">Team code</label><input id="nCode" required placeholder="Ask your manager">
+    <div class="dacts"><button type="submit" class="save">Continue</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg">
+  <form id="editForm" method="dialog">
+    <h2>Edit item</h2>
+    <label for="eProduct">Product</label><input id="eProduct" list="dlProducts" required>
+    <div class="row2">
+      <div><label for="eQty">Quantity</label><input id="eQty"></div>
+      <div><label for="eSupplier">Supplier</label><input id="eSupplier" list="dlSuppliers"></div>
+    </div>
+    <div class="row2">
+      <div><label for="ePriority">Priority</label><select id="ePriority"><option>Normal</option><option>Urgent</option></select></div>
+      <div><label for="eStatus">Status</label><select id="eStatus"><option value="Needed">Needed</option><option value="Ordered">Ordered</option><option value="Received">Received</option><option value="Unavailable">Not available</option></select></div>
+    </div>
+    <label for="eNotes">Notes</label><textarea id="eNotes"></textarea>
+    <p class="msg" id="eInfo"></p>
+    <div class="dacts">
+      <button type="button" class="del" id="eDel">Delete</button>
+      <button type="button" id="eCancel">Cancel</button>
+      <button type="submit" class="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="copyDlg">
+  <form method="dialog">
+    <h2 id="copyTitle">Order list</h2>
+    <textarea id="copyText" rows="8" readonly></textarea>
+    <div class="dacts">
+      <button type="button" id="copyBtn">Copy</button>
+      <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button type="submit" class="save">Close</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LABEL = {Needed:'Needed', Ordered:'Ordered', Received:'Received', Unavailable:'Not available'};
+const TABS = [['Needed','To order'],['Urgent','Urgent'],['Ordered','Ordered'],['Received','Received'],['Unavailable','Not available'],['All','All']];
+// ↓↓↓ Paste your Google Apps Script "Web app" link here (it ends in /exec) ↓↓↓
+const API_URL = 'https://script.google.com/macros/s/AKfycbwj6mc5orpvlDhuRBCE8ugXONNnnvaUGVFpaoWwEID_Pjjt6Fa6flmhvd3zAxwGFoLKeg/exec';
+
+let me = '', code = '';
+async function call(action, ...args) {
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)) throw new Error('setup');
+  const r = await fetch(API_URL, {method: 'POST', body: JSON.stringify({code, action, args})});
+  const data = await r.json();
+  if (!data.ok) {
+    if (data.error === 'code') { $('nMsg').textContent = 'That team code is not right. Ask your manager for the code.'; askName(); }
+    throw new Error(data.error);
+  }
+  return data.items;
+}
+
+let items = [], loaded = false;
+let tab = 'Needed', query = '', bySup = false, priority = 'Normal', editing = null;
+try { me = localStorage.getItem('shortages-name') || ''; code = localStorage.getItem('shortages-code') || ''; const s = JSON.parse(localStorage.getItem('shortages-view') || '{}'); if (s.tab) tab = s.tab; bySup = !!s.bySup; } catch (e) {}
+$('bySup').checked = bySup;
+const saveView = () => { try { localStorage.setItem('shortages-view', JSON.stringify({tab, bySup})); } catch (e) {} };
+
+const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
+
+function showWho() {
+  $('whoLine').innerHTML = me ? `Signed as <b>${esc(me)}</b> · <button type="button" id="chName">change</button>` : '';
+  const b = $('chName'); if (b) b.addEventListener('click', askName);
+}
+function askName() { if ($('nameDlg').open) return; $('nName').value = me; $('nCode').value = code; $('nameDlg').showModal(); }
+$('nameForm').addEventListener('submit', () => {
+  me = $('nName').value.trim().slice(0, 60);
+  code = $('nCode').value.trim();
+  try { localStorage.setItem('shortages-name', me); localStorage.setItem('shortages-code', code); } catch (e) {}
+  showWho();
+  refresh();
+});
+
+function ago(ms) {
+  if (!ms) return '';
+  const m = Math.round((Date.now() - ms) / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return m + ' min ago';
+  const h = Math.round(m / 60);
+  if (h < 24) return h + ' h ago';
+  return new Date(ms).toLocaleDateString(undefined, {day:'numeric', month:'short'});
+}
+
+function matches(it) {
+  if (tab === 'Urgent') { if (!(it.status === 'Needed' && it.priority === 'Urgent')) return false; }
+  else if (tab !== 'All' && it.status !== tab) return false;
+  if (!query) return true;
+  return [it.product, it.supplier, it.notes, it.qty].join(' ').toLowerCase().includes(query);
+}
+
+function card(it) {
+  const st = it.status || 'Needed';
+  const acts = {
+    Needed: `<button class="go" data-act="Ordered">Mark ordered</button><button data-act="Unavailable">Not available</button>`,
+    Ordered: `<button class="go" data-act="Received">Mark received</button><button data-act="Needed">Back to needed</button>`,
+    Received: `<button data-act="Needed">Needed again</button>`,
+    Unavailable: `<button data-act="Needed">Try again</button>`
+  }[st] || '';
+  const trail = [`Added ${esc(ago(it.createdAt))}${it.by ? ' by ' + esc(it.by) : ''}`];
+  if (st !== 'Needed' && it.statusAt) trail.push(`${esc(LABEL[st])} ${esc(ago(it.statusAt))}${it.statusBy ? ' by ' + esc(it.statusBy) : ''}`);
+  return `<article class="item ${it.priority === 'Urgent' && st === 'Needed' ? 'urgent' : ''}" data-id="${esc(it.id)}">
+    <div class="top"><span class="prod">${esc(it.product)}</span>${it.qty ? `<span class="qty">${esc(it.qty)}</span>` : ''}
+      ${it.priority === 'Urgent' ? '<span class="pill s-Needed">Urgent</span>' : ''}
+      <span class="pill st s-${esc(st)}">${esc(LABEL[st] || st)}</span></div>
+    <div class="meta">${it.supplier ? `<span class="sup">${esc(it.supplier)}</span>` : '<span>No supplier yet</span>'}${trail.map(t => `<span>${t}</span>`).join('')}</div>
+    ${it.notes ? `<div class="note">${esc(it.notes)}</div>` : ''}
+    <div class="acts">${acts}<button class="edit" data-act="edit">Edit</button></div>
+  </article>`;
+}
+
+function render() {
+  const c = s => items.filter(i => i.status === s).length;
+  const urgent = items.filter(i => i.status === 'Needed' && i.priority === 'Urgent').length;
+  $('cNeeded').textContent = c('Needed'); $('cOrdered').textContent = c('Ordered'); $('cUrgent').textContent = urgent;
+  const counts = {Needed:c('Needed'), Urgent:urgent, Ordered:c('Ordered'), Received:c('Received'), Unavailable:c('Unavailable'), All:items.length};
+  $('tabs').innerHTML = TABS.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${l}<b>${counts[k]}</b></button>`).join('');
+
+  const opts = arr => [...new Set(arr.filter(Boolean).map(s => String(s).trim()))].sort().map(s => `<option value="${esc(s)}">`).join('');
+  $('dlSuppliers').innerHTML = opts(items.map(i => i.supplier));
+  $('dlProducts').innerHTML = opts(items.map(i => i.product));
+
+  const shown = items.filter(matches).sort((a, b) =>
+    (b.priority === 'Urgent') - (a.priority === 'Urgent') || (b.statusAt || b.createdAt || 0) - (a.statusAt || a.createdAt || 0));
+  if (!shown.length) {
+    $('list').innerHTML = `<div class="empty">${query ? 'Nothing matches your search.' : tab === 'Needed' ? 'Nothing to order right now.' : 'Nothing here.'}</div>`;
+    return;
+  }
+  if (!bySup) { $('list').innerHTML = shown.map(card).join(''); return; }
+  const groups = {};
+  shown.forEach(i => { const k = String(i.supplier || '').trim() || 'No supplier yet'; (groups[k] = groups[k] || []).push(i); });
+  $('list').innerHTML = Object.keys(groups).sort((a, b) => (a === 'No supplier yet') - (b === 'No supplier yet') || a.localeCompare(b)).map(k =>
+    `<div class="group"><div class="ghead"><h3>${esc(k)}</h3><small>${groups[k].length} item${groups[k].length > 1 ? 's' : ''}</small>
+      <button data-copy="${esc(k)}">Copy list</button></div>${groups[k].map(card).join('')}</div>`).join('');
+}
+
+function openCopy(sup) {
+  const rows = items.filter(matches).filter(i => (String(i.supplier || '').trim() || 'No supplier yet') === sup);
+  const title = sup === 'No supplier yet' ? 'Order list' : 'Order for ' + sup;
+  const text = title + ':\n' + rows.map(i => `- ${i.product}${i.qty ? ' × ' + i.qty : ''}${i.priority === 'Urgent' ? ' (urgent)' : ''}`).join('\n');
+  $('copyTitle').textContent = title;
+  $('copyText').value = text;
+  $('waLink').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  $('copyDlg').showModal();
+}
+$('copyBtn').addEventListener('click', () => {
+  const t = $('copyText');
+  const done = () => toast('Copied');
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, () => { t.select(); document.execCommand('copy') ? done() : toast('Select the text and copy it'); });
+  else { t.select(); document.execCommand('copy') ? done() : toast('Select the text and copy it'); }
+});
+
+function apply(list) { items = list || []; render(); }
+function fail(e) { toast('Not saved. Check your internet and try again.'); refresh(); }
+
+function refresh() {
+  return call('getItems').then(list => {
+    apply(list);
+    if (!loaded) { loaded = true; $('addBtn').disabled = false; $('addMsg').textContent = ''; }
+    $('banner').textContent = '';
+  }, e => {
+    $('banner').textContent = e.message === 'setup' ? 'Setup not finished: paste the Google Web app link into API_URL in index.html.'
+      : e.message === 'code' ? 'Wrong team code.' : 'Could not load the list. Check your internet connection.';
+  });
+}
+
+function setStatus(id, status) {
+  const it = items.find(i => i.id === id); if (!it) return;
+  Object.assign(it, {status, statusAt: Date.now(), statusBy: me}); render();
+  toast(LABEL[status]);
+  call('updateItem', id, {status}, me).then(apply, fail);
+}
+
+function openEdit(id) {
+  const it = items.find(i => i.id === id); if (!it) return;
+  editing = id;
+  $('eProduct').value = it.product || ''; $('eQty').value = it.qty || ''; $('eSupplier').value = it.supplier || '';
+  $('ePriority').value = it.priority || 'Normal'; $('eStatus').value = it.status || 'Needed'; $('eNotes').value = it.notes || '';
+  $('eInfo').textContent = `Added ${ago(it.createdAt)}${it.by ? ' by ' + it.by : ''}`;
+  $('eDel').classList.remove('armed'); $('eDel').textContent = 'Delete';
+  $('dlg').showModal();
+}
+
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; saveView(); render(); });
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.go; saveView(); render(); $('tabs').scrollIntoView({block:'nearest'}); }));
+$('search').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); render(); });
+$('bySup').addEventListener('change', e => { bySup = e.target.checked; saveView(); render(); });
+$('list').addEventListener('click', e => {
+  const cp = e.target.closest('[data-copy]'); if (cp) return openCopy(cp.dataset.copy);
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = b.closest('[data-id]').dataset.id;
+  if (b.dataset.act === 'edit') openEdit(id); else setStatus(id, b.dataset.act);
+});
+$('fPriority').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]'); if (!b) return;
+  priority = b.dataset.p;
+  $('fPriority').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const product = $('fProduct').value.trim(); if (!product) return;
+  if (!me || !code) { askName(); return; }
+  $('addBtn').disabled = true; $('addMsg').textContent = 'Saving…';
+  call('addItem', {product, qty: $('fQty').value, supplier: $('fSupplier').value, priority, notes: $('fNotes').value, by: me}).then(list => {
+    apply(list);
+    ['fProduct','fQty','fSupplier','fNotes'].forEach(i => $(i).value = '');
+    priority = 'Normal'; $('fPriority').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === 'Normal'));
+    $('addMsg').textContent = `Added “${product}”.`;
+    $('addBtn').disabled = false; $('fProduct').focus();
+  }, () => { $('addMsg').textContent = 'Not saved. Check your internet and try again.'; $('addBtn').disabled = false; });
+});
+
+$('eCancel').addEventListener('click', () => $('dlg').close());
+$('eDel').addEventListener('click', () => {
+  const b = $('eDel');
+  if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Tap again to delete'; return; }
+  const id = editing;
+  items = items.filter(i => i.id !== id); render(); $('dlg').close(); toast('Deleted');
+  call('deleteItem', id).then(apply, fail);
+});
+$('editForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const it = items.find(i => i.id === editing); if (!it) return;
+  const patch = {product: $('eProduct').value.trim() || it.product, qty: $('eQty').value.trim(), supplier: $('eSupplier').value.trim(),
+    priority: $('ePriority').value, notes: $('eNotes').value.trim(), status: $('eStatus').value};
+  if (patch.status !== it.status) { it.statusAt = Date.now(); it.statusBy = me; }
+  Object.assign(it, patch); render(); $('dlg').close(); toast('Saved');
+  call('updateItem', editing, patch, me).then(apply, fail);
+});
+
+// Keep every phone in step: check for changes every 15 seconds, and straight away when the app is reopened.
+setInterval(() => { if (code && !document.hidden && !document.querySelector('dialog[open]')) refresh(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+
+showWho();
+if (!me || !code) askName(); else refresh();
+}
+</script>
+</body>
+</html>
